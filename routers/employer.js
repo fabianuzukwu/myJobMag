@@ -1,6 +1,6 @@
 const router = require('express').Router();
 const upload = require('../middlewares/multer');
-const { createEmployers, verifyEmployer, getAllEmployers, getOneEmployer, resendOTP, forgotPassword, submitCaC, changePassword } = require('../controllers/employer');
+const { createEmployers, verifyEmployer, getAllEmployers, getOneEmployer, resendOTP, forgotPassword, submitCaC, changePassword, login } = require('../controllers/employer');
 const { createEmployerValidation, sendOTP, verifyOTPValidation, loginValidation, forgotPasswordValidation, submitCaCValidation, changePasswordValidation, validate } = require('../middlewares/employerValidator')
 
 
