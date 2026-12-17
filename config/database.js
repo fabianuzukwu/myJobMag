@@ -1,5 +1,10 @@
-const mongoose = require('mongoose');
+const { Sequelize } = require( 'sequelize');
 
-mongoose.connect(process.env.MONGODB_URI)
-.then(() => console.log('MongoDB connected successfully'))
-.catch((err) => console.error('MongoDB connection error:', err.message));
+
+
+const sequelize = new Sequelize(process.env.DB_NAME,  process.env.DB_USER, process.env.DB_PASSWORD, {
+    host: process.env.DB_HOST,
+    dialect: 'mysql'
+})
+
+module.exports = sequelize;
