@@ -3,9 +3,27 @@ require('dotenv').config()
 const express = require('express')
 const app = express()
 const PORT = process.env.PORT
-require('./config/database')
+const sequelize = require('./config/database')
+const cors = require('cors')
+const morgan = require('morgan')
 
+app.use(cors({
+    origin: "*"
+}))
 app.use(express.json())
+app.use(morgan('dev'))
+
+const connectDB = async () => {
+  try {
+    await sequelize.authenticate();
+    console.log('Database connected successfully');
+  } catch (error) {
+    console.log('Unable to connect to database:', error.message);
+  }
+};
+
+connectDB();
+
 
 
 
