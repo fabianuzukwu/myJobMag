@@ -9,7 +9,7 @@ const sendEmail = async (content) => {
         const response = await client.transactionalEmails.sendTransacEmail({
             sender: {
                 name: 'MyJobMag',
-                email: process.env.BREVO_API_EMAIL
+                email: process.env.BREVO_EMAIL
             },
 
             subject: content.subject,
