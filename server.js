@@ -14,13 +14,17 @@ app.use(express.json());
 app.use(cors({
     origin: "*"
 }))
+
 app.use(express.json());
 app.use(morgan('dev'))
 
 
 const employerRouter = require('./routers/employer');
-app.use(employerRouter);
+const jobRouter = require('./routers/job')
 
+
+app.use(employerRouter);
+app.use(jobRouter);
 
 
 

@@ -5,8 +5,10 @@ const {
 module.exports = (sequelize, DataTypes) => {
   class Employer extends Model {
     static associate(models) {
-      // define association here
-    }
+      
+  Employer.hasMany(models.Job, { foreignKey: 'employerId', as: 'jobs' });
+}
+    
   }
   Employer.init({
     id: {
