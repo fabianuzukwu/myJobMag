@@ -7,6 +7,7 @@ const PORT = process.env.PORT
 const sequelize = require('./config/database')
 const cors = require('cors')
 const morgan = require('morgan')
+const employerRouter = require('./routers/employer');
 
 
 app.use(express.json());
@@ -44,5 +45,5 @@ connectDB();
 
 
 app.listen(PORT, () => {
-    console.log(`Server is running on http://localhost:${PORT}`)
+    console.log(`Server is running on port:${PORT}`)
 })
