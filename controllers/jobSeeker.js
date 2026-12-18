@@ -21,7 +21,7 @@ exports.SignUp = async (req, res) => {
           });
         }
     
-        const saltedRounds = await bcrypt.gensaltededRounds(10);
+        const saltedRounds = await bcrypt.genSalt(10);
         const hashedPassword = await bcrypt.hash(password, saltedRounds);
     
         const otp = otp_generator.generate(4, {
