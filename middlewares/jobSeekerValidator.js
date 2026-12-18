@@ -1,6 +1,6 @@
 const Joi = require('joi')
 
-exports.SignUp = Joi.object({
+exports.SignUpValidator = Joi.object({
     fullName: Joi.string()
         .trim()
         .min(3)
@@ -44,7 +44,7 @@ exports.SignUp = Joi.object({
         })
 })
 
-exports.Login = Joi.object({
+exports.loginValidator = Joi.object({
     email: Joi.string()
         .trim()
         .email()
@@ -63,7 +63,7 @@ exports.Login = Joi.object({
         })
 })
 
-exports.verifyEmail = Joi.object({
+exports.verifyEmailValidator = Joi.object({
     email: Joi.string()
         .trim()
         .email()
@@ -84,7 +84,7 @@ exports.verifyEmail = Joi.object({
         })
 })
 
-exports.forgotPassword = Joi.object({
+exports.forgotPasswordValidator = Joi.object({
     email: Joi.string()
         .trim()
         .email()
@@ -96,7 +96,7 @@ exports.forgotPassword = Joi.object({
         })
 })
 
-exports.resendOTP = Joi.object({
+exports.resendOTPValidator = Joi.object({
     email: Joi.string()
         .trim()
         .email()
@@ -108,7 +108,7 @@ exports.resendOTP = Joi.object({
         })
 })
 
-exports.resendPassword = Joi.object({
+exports.resetPasswordValidator = Joi.object({
     email: Joi.string()
         .trim()
         .email()

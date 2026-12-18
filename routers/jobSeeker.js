@@ -1,31 +1,16 @@
 // job seeker router
 
-const router = require('express').Router
-const {
-    SignUp,
-    Login,
-    verifyEmail,
-    forgotPassword,
-    resendOTP,
-    resendPassword
-} = require('../controllers/jobSeeker.js')
+const router = require('express').Router()
+const {SignUp,Login,verifyEmail,forgotPassword,resendOTP,resetPassword } = require('../controllers/jobSeeker.js')
 
-const {
-     SignUp,
-    Login,
-    verifyEmail,
-    forgotPassword,
-    resendOTP,
-    resendPassword,
-    validate
-} = require('../middleware/jobSeekerValidator.js')
+const { SignUpValidator, loginValidator, verifyEmailValidator, forgotPasswordValidator, resendOTPValidator, resetPasswordValidator, validate } = require( '../middlewares/jobSeekerValidator.js' );
 
 
-post('signup', validate(SignUp), SignUp)
-post('login', validate(Login), Login)
-post('verify-email', validate(verifyEmail), verifyEmail)
-post('forgot-password', validate(forgotPassword), forgotPassword)
-post('resend-otp', validate(resendOTP), resendOTP)
-post('resend-password', validate(resendPassword), resendPassword)
+router.post('signup', validate(SignUpValidator), SignUp)
+router.post('login', validate(loginValidator), Login)
+router.post('verify-email', validate(verifyEmailValidator), verifyEmail)
+router.post('forgot-password', validate(forgotPasswordValidator), forgotPassword)
+router.post('resend-otp', validate(resendOTPValidator), resendOTP)
+router.post('reset-password', validate(resetPasswordValidator), resetPassword)
 
 module.exports = router
