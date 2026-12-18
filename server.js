@@ -8,9 +8,9 @@ const sequelize = require('./config/database')
 const cors = require('cors')
 const morgan = require('morgan')
 const employerRouter = require('./routers/employer');
+const jobRouter = require('./routers/job')
+const jobSeekerRouter = require('./routers/jobSeeker')
 
-
-app.use(express.json());
 
 app.use(cors({
     origin: "*"
@@ -20,12 +20,11 @@ app.use(express.json());
 app.use(morgan('dev'))
 
 
-const employerRouter = require('./routers/employer');
-const jobRouter = require('./routers/job')
 
 
+app.use(jobSeekerRouter)
 app.use(employerRouter);
-app.use(jobRouter);
+
 
 
 
