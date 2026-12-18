@@ -18,8 +18,11 @@ module.exports = (sequelize, DataTypes) => {
     phoneNumber: { 
       type: Sequelize.STRING
     },
+    yearsOfExperience:{
+      type: Sequelize.INTEGER,
+    },
     coverLetter: { 
-      type: Sequelize.TEXT,
+      type: Sequelize.TEXT
     },
     CV: { 
       type: Sequelize.JSON

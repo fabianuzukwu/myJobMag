@@ -21,6 +21,10 @@ module.exports = (sequelize, DataTypes) => {
         type: DataTypes.STRING, 
         allowNull: false 
     },
+    jobCategory: {
+      type: DataTypes.STRING,
+      allowNull: false
+    },
     description: { 
         type: DataTypes.TEXT, 
         allowNull: false },
@@ -28,8 +32,12 @@ module.exports = (sequelize, DataTypes) => {
     location: {
        type: DataTypes.STRING
     },
-    jobType: {
-      type: DataTypes.ENUM('full_time', 'part_time', 'contract', 'internship'),
+    keyRequirements: {
+      type: DataTypes.STRING,
+      allowNull: false
+    },
+    workArrangement: {
+      type: DataTypes.ENUM('full_time', 'part_time', 'contract', 'internship', 'hybrid'),
       allowNull: false,
      defaultValue: 'full_time'
     },
