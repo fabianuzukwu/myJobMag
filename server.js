@@ -1,28 +1,17 @@
 require('dotenv').config()
 
 const express = require('express')
-
 const app = express()
 const PORT = process.env.PORT
 const sequelize = require('./config/database')
 const cors = require('cors')
 const morgan = require('morgan')
 
-
-app.use(express.json());
-
 app.use(cors({
     origin: "*"
 }))
-app.use(express.json());
+app.use(express.json())
 app.use(morgan('dev'))
-
-
-const employerRouter = require('./routers/employer');
-app.use(employerRouter);
-
-
-
 
 const connectDB = async () => {
   try {
@@ -40,5 +29,5 @@ connectDB();
 
 
 app.listen(PORT, () => {
-    console.log(`Server is running on http://localhost:${PORT}`)
+    console.log(`server is running on port: ${PORT}`)
 })
