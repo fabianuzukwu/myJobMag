@@ -37,7 +37,7 @@ module.exports = (sequelize, DataTypes) => {
       allowNull: false,
       defaultValue: false
     },
-    otpCodeHash: {
+    otpCode: {
       type: DataTypes.STRING
     },
     otpExpiresAt: {
