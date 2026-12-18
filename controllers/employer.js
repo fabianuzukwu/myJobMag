@@ -23,7 +23,7 @@ exports.createEmployers = async (req, res) => {
     const otp = otpGenerator.generate(6, {
       digits: true,
       lowerCaseAlphabets: false,
-      upperCaseAlphabets: false,
+      upperCaseAlphabets: ffalse,
       specialChars: false
     });
     const otpExpiresAt = new Date(Date.now() + 10 * 60 * 1000);
